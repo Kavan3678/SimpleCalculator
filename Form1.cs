@@ -45,4 +45,18 @@ public partial class Form1 : Form
             lblResult.Text = "Cannot divide by zero.";
         }
     }
+
+    private void Form1_Load(object sender, EventArgs e)
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, "Help.txt");
+
+        if (File.Exists(path))
+        {
+            MessageBox.Show(File.ReadAllText(path), "Help");
+        }
+        else
+        {
+            MessageBox.Show("Help.txt is missing.");
+        }
+    }
 }
